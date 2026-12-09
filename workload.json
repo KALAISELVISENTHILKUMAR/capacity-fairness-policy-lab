@@ -1,0 +1,17 @@
+{
+  "capacity": 9,
+  "teams": {
+    "science": {"quota": 6, "reservation": 3, "weight": 2, "max_preemptions": 1, "max_new_placements": 3},
+    "tools": {"quota": 5, "reservation": 2, "weight": 1, "max_preemptions": 1, "max_new_placements": 2},
+    "ux": {"quota": 4, "reservation": 1, "weight": 1, "max_preemptions": 1, "max_new_placements": 2}
+  },
+  "workloads": {
+    "science-a": {"team": "science", "priority": 3, "units": 3},
+    "science-b": {"team": "science", "priority": 2, "units": 2},
+    "tools-old": {"team": "tools", "priority": 0, "units": 3},
+    "tools-new": {"team": "tools", "priority": 4, "units": 2},
+    "ux-a": {"team": "ux", "priority": 1, "units": 1},
+    "ux-b": {"team": "ux", "priority": 2, "units": 1}
+  },
+  "baseline": ["tools-old"]
+}
