@@ -37,3 +37,9 @@ printf '%s\n' '{"workload":"new","team":"tools","priority":9,"units":2}' |
 ```
 
 The decision comes back before stdin closes. Against this snapshot, new is modeled-admit and displaces science-b relative to the reference recommendation. Requests include a unique workload name, existing team, integer priority, and positive units; responses distinguish admit, wait, and bounded-policy review, with content digests, never actual enforcement. Each request compares one independent candidate against the same fixed snapshot. Two modeled admits are not a guarantee they can both fit; reload the process to change the baseline. This favors a consistent comparison over stateful admission or reservation guarantees. Errors are per line and further requests still work; snapshot limit is 100 workloads/30 teams, request limit is 8192 characters.
+
+## Hosted policy checks
+
+[GitHub Actions run](https://github.com/KALAISELVISENTHILKUMAR/capacity-fairness-policy-lab/actions/runs/49979501827) passed nine tests and a separate CLI check: a valid allocation fills the modeled pool, a zero-preemption limit holds the proposal and preserves its baseline, and deterministic replay rejects a changed receipt. Reproduce with `python3 -B ci_capacity_gate.py`.
+
+The workflow runs on relevant pushes to `main` and can be triggered manually on that branch. It evaluates the repository's fictional workload only. It does not connect to a scheduler or run continuously.
