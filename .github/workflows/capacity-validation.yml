@@ -1,0 +1,24 @@
+name: Capacity policy fixture checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.py'
+      - workload.json
+      - .github/workflows/capacity-validation.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Run tests
+        run: python3 -B -m unittest discover -v
+      - name: Verify release gate and report integrity using fictional capacity
+        run: python3 -B ci_capacity_gate.py
